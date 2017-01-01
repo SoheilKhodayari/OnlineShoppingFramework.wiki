@@ -1,7 +1,7 @@
 #OnlineShoppingFramework wiki 
 - Developed by C#.
 
-This framework is still under developments.
+This framework is still under development.
 More documentation will soon be added.
 
 - Framework Class Diagram
