@@ -17,15 +17,15 @@ An ItemSpec is used as a result of doing a commonality analysis so as to make it
 The following codes demonstrates how to use it:
             
 `            
-            // Create, then add property
-            ItemSpec mLaptopItemSpec = new ItemSpec();
-            mLaptopItemSpec.addPropertyIfNotExists("CPU", "Core i7");
-            mLaptopItemSpec.addPropertyIfNotExists("RAM", "DDR3 8M");
+         // Create, then add property
+         ItemSpec mLaptopItemSpec = new ItemSpec();
+         mLaptopItemSpec.addPropertyIfNotExists("CPU", "Core i7");
+         mLaptopItemSpec.addPropertyIfNotExists("RAM", "DDR3 8M");
 
-            // Add all properties on creation
-            Dictionary<string,Object> properties = new Dictionary<string,Object>();
-            properties.Add("CPU", "Core i7");`
-            ItemSpec mLaptopItemSpec = new ItemSpec(properties);
+         // Add all properties on creation
+         Dictionary<string,Object> properties = new Dictionary<string,Object>();
+         properties.Add("CPU", "Core i7");
+         ItemSpec mLaptopItemSpec = new ItemSpec(properties);
 
 `
 
