@@ -128,3 +128,23 @@ customer.PurchaseCurrentBasket();
 // get purchase history object
 customer.getPurchaseHistory();
 ```
+
+## Purchase History Class
+The following lines of codes demonstrates how to use the Purchase History Class:
+
+```C#
+// Creation
+var Id = ...;
+IPurchaseHistory history = new PurchaseHistory(Id);
+
+// get/set records of purchased baskets
+List<Basket> baskets = ...;
+List<Basket> baskets = history.getPurchasedRecords();
+history.setPurchaseRecords(baskets);
+
+// add/remove a purchase record
+history.addPurchaseRecord(basket);
+history.removePurchaseRecord(basket);
+history.removePurchaseRecords(baskets);
+
+```
