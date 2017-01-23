@@ -66,6 +66,34 @@ var shop = Shop.getInstance();
 shop.addMainCategory(digitalProductsCategory);
 ```
 
+## ) Basket Class
+The following lines of codes demonstrates how to use the Basket Class:
 
+```C#
+// Creation: Method-1
+var basketId = Guid.NewGuid().ToString();
+IBasket basket = new Basket(basketId);
+
+// Creation: Method-2
+var basketId = Guid.NewGuid().ToString();
+List<Item> basketItems = new List<Item>();
+basketItems.Add(mLaptopItem);
+IBasket basket = new Basket(basketId, basketItems);
+
+// Add Items individually
+basket.addItem(mLaptopItem);
+
+// Remove Items
+uint countToBeDeleted = 5;
+basket.removeItem(mLaptomItem, countToBeDeleted);
+
+// Calculate Basket Price
+ decimal price = basket.getTotalPrice();
+
+// Other useful Properties
+var items = basket.getItems();
+
+
+```
 
 
