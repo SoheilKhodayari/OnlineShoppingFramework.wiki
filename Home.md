@@ -12,7 +12,7 @@ More documentation will soon be added.
 # Framework Usage Instructions
 In this section, we will walk through all classes as well as interfaces and see how to use each one. 
 
-## 1) ItemSpec Class
+## ItemSpec Class
 An ItemSpec is used as a result of doing a commonality analysis so as to make it possible to have dynamic properties for items of different categories on an online shopping system. It is basically a dictionary holding each essential item-specific property as needed.
 
 The following codes demonstrates how to use it:
@@ -30,7 +30,7 @@ The following codes demonstrates how to use it:
 
 ```
 
-## 2) Item Class
+## Item Class
 An Item class is used to represent items on the desired shopping system.
 
 The following codes demonstrates how to use it:
@@ -46,7 +46,7 @@ The following codes demonstrates how to use it:
 
 ```
 
-## 3) ICategory - Category - ItemCategory Classes
+## ICategory - Category - ItemCategory Classes
 In order to handle categories, this framework make use of a composite pattern. That is, both Category Class and ItemCategory Class would inherit from the Abstract ICategory Class, But the Category Class holds a reference to a
 Collections of ICategory Classes (Which in turn could be a Category as well) to represent the tree relationships.
 The ItemCategory Classes are the leaf nodes and they hold a reference to a list of items.
@@ -66,7 +66,7 @@ var shop = Shop.getInstance();
 shop.addMainCategory(digitalProductsCategory);
 ```
 
-## 4) Basket Class
+## Basket Class
 The following lines of codes demonstrates how to use the Basket Class:
 
 ```C#
@@ -96,7 +96,7 @@ var items = basket.getItems();
 
 ```
 
-## 5) Customer Class
+## Customer Class
 The following lines of codes demonstrates how to use the Customer Class:
 
 ```C#
