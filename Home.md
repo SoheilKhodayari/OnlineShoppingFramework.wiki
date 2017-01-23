@@ -66,7 +66,7 @@ var shop = Shop.getInstance();
 shop.addMainCategory(digitalProductsCategory);
 ```
 
-## ) Basket Class
+## 4) Basket Class
 The following lines of codes demonstrates how to use the Basket Class:
 
 ```C#
@@ -96,4 +96,35 @@ var items = basket.getItems();
 
 ```
 
+## 5) Customer Class
+The following lines of codes demonstrates how to use the Customer Class:
 
+```C#
+// Creation
+string firstName = ...;
+string lastName = ...;
+string customerId = Guid.NewGuid.ToString();
+Customer customer = new Customer(customerId, firstName, lastName)
+
+// set Delivery Address;
+string address = ...;
+customer.setDeliveryAddress(address);
+
+// get/set Customer Basket instance
+customer.getCurrentBasket();
+customer.setCurrentBasket(basket);
+
+// add item to basket
+var count = 2;
+customer.addItemToBasket(mLaptopItem, count);
+
+// remove item from basket
+var count = 2;
+customer.removeItemFromBasket(mLaptopItem, count);
+
+// purchase current basket
+customer.PurchaseCurrentBasket();
+
+// get purchase history object
+customer.getPurchaseHistory();
+```
