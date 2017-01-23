@@ -18,15 +18,59 @@ An ItemSpec is used as a result of doing a commonality analysis so as to make it
 The following codes demonstrates how to use it:
 
 ```C#              
-         // Create, then add property
-         IItemSpec mLaptopItemSpec = new ItemSpec();
-         mLaptopItemSpec.addPropertyIfNotExists("CPU", "Core i7");
-         mLaptopItemSpec.addPropertyIfNotExists("RAM", "DDR3 8M");
+// Creation: Method-1
+IItemSpec mLaptopItemSpec = new ItemSpec();
 
-         // Add all properties on creation
-         Dictionary<string,Object> properties = new Dictionary<string,Object>();
-         properties.Add("CPU", "Core i7");
-         IItemSpec mLaptopItemSpec = new ItemSpec(properties);
+// Creation: Method-2
+Dictionary<string,Object> properties = new Dictionary<string,Object>();
+properties.Add("CPU", "Core i7");
+IItemSpec mLaptopItemSpec = new ItemSpec(properties);
+
+// Add individual properties
+mLaptopItemSpec.addPropertyIfNotExists("CPU", "Core i7");
+
+// Set a specific property if exists
+string key = ...;
+object value = ...;
+bool status = mLaptopItemSpec.setProperty(key, value);
+
+// Get the object value of a property
+string key = ...;
+object value =  mLaptopItemSpec.getProperty(key);
+
+// Get All Properties
+Dictonary<string, object> properties;
+properties = mLaptopItemSpec.getProperties();
+
+// Check if contains a property
+string key = ...;
+bool result = mLaptopItemSpec.containsProperty(key);
+
+// check if an current existing property also exists in  
+// the passed otherSpec object and that the values do match
+ItemSpec otherSpec = ...;
+string propertyKey = ...;
+bool result = mLaptopItemSpec.hasEqualProperty(propertyKey,otherSpec);
+
+// Compare ItemSpecs by getting same properties 
+ItemSpec otherSpec = ...;
+var sameProperties = mLaptopItemSpec.getSameProperties(otherSpec);
+
+// Comare ItemSpecs by getting different properties as a tuple of dictionaries
+var differences = mLaptopItemSpec.getDifferentProperties(otherSpec);
+
+// Check if an ItemSpec object matches another ItemSpec object
+// match strategy is specified in the setMatchStrategy method
+// default strategy uses ItemSpecMatcher class
+ItemSpec otherSpec = ...;
+bool result = mLaptopItemSpec.matches(otherSpec);
+
+// Check if an ItemSpec object strictly matches another ItemSpec object
+bool result = mLaptopItemSpec.strictlyMatches(otherSpec);
+
+// Get or Set match strategy
+IMatchStrategy matcher = mLaptopItemSpec.getMatchStrategy();
+mLaptopItemSpec.setMatchStrategy(matcher);
 
 ```
 
@@ -56,15 +100,15 @@ The following codes demonstrates how to use it:
    uint count = mLaptopItem.getCount();
    mLaptopItem.setCount(count); 
 
-  // increment or decrement item count 
-  bool status =  mLaptopItem.decCount();
-  mLaptopItem.incCount();
+   // increment or decrement item count 
+   bool status =  mLaptopItem.decCount();
+   mLaptopItem.incCount();
 
-  // clone item to be saved in histories, internal usage only
-  var item = mLaptopItem.clone();
+   // clone item to be saved in histories, internal usage only
+   var item = mLaptopItem.clone();
 
-  // get item unique id
-  var Id = mLaptopItem.getSerialNumber();
+   // get item unique id
+   var Id = mLaptopItem.getSerialNumber();
  
 
 ```
