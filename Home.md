@@ -1,11 +1,11 @@
 #OnlineShoppingFramework wiki 
 - Developed by C# .NET 4.5 and Entity Framework 6+ .
 
-# Framework Class Diagram
+## Framework Class Diagram
 ![class diagram](http://uupload.ir/files/o3fl_onlineshoppingframework.jpg)
 
 
-# Framework Usage Instructions
+## Framework Usage Instructions
 In this section, we will walk through all classes as well as interfaces and see how to use each one. 
 
 ## ItemSpec Class
