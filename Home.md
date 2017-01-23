@@ -36,15 +36,40 @@ An Item class is used to represent items on the desired shopping system.
 The following codes demonstrates how to use it:
 
 ```C#
-    // Create a Laptop Item and Pass an ItemSpec to it
+    // Creation
     decimal ItemPrice = 2500050;
     unit ItemCount = 10;
     string SerialNumber = Guid.NewGuid().ToString();
     string ItemName = "Acer-Aspire-V571-G";
-    IItem mLaptopItem1 = new Item(SerialNumber, ItemName, ItemPrice , ItemCount , mLaptopItemSpec);
-                                
+    IItem mLaptopItem = new Item(SerialNumber, ItemName, ItemPrice, 
+                                  ItemCount , mLaptopItemSpec);
+
+    // get or set price
+    decmial price = mLaptopItem.getPrice();
+    mLaptopItem.setPrice(ItemPrice);
+
+    // get or set ItemSpec
+    ItemSpec spec = mLaptopItem.getSpec();
+    mLaptopItem.setSpec(mLaptopItemSpec)
+
+   // get or set Item count
+   uint count = mLaptopItem.getCount();
+   mLaptopItem.setCount(count); 
+
+  // increment or decrement item count 
+  bool status =  mLaptopItem.decCount();
+  mLaptopItem.incCount();
+
+  // clone item to be saved in histories, internal usage only
+  var item = mLaptopItem.clone();
+
+  // get item unique id
+  var Id = mLaptopItem.getSerialNumber();
+ 
 
 ```
+
+
 
 ## ICategory - Category - ItemCategory Classes
 In order to handle categories, this framework make use of a composite pattern. That is, both Category Class and ItemCategory Class would inherit from the Abstract ICategory Class, But the Category Class holds a reference to a
