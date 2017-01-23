@@ -128,11 +128,32 @@ ICateogry digitalProductsCategory = new Category("DigitalProducts");
 ICateogry laptopCategory = new ItemCategory("Laptop");
 ICateogry mobileCategory = new ItemCategory("Mobile");
 
+
+// search the category for items
+ItemSpec spec = ...;
+IList<item> items = digitalProductsCategory.search(spec);
+
+// strict search the category for items
+ItemSpec spec = ...;
+IList<item> items = digitalProductsCategory.strictSearch(spec);
+
+// get child categories
+digitalProductsCategory.getCategories()
+
+// add child category
 digitalProductsCategory.addCategory(laptopCategory);
 digitalProductsCategory.addCategory(mobileCategory);
 
 var shop = Shop.getInstance();
 shop.addMainCategory(digitalProductsCategory);
+
+// remove child category
+digitalProductsCategory.removeCategory(laptopCategory);
+
+// get all actual items (not cloned ones)
+digitalProductsCategory.getItems();
+
+
 ```
 
 ## Basket Class
