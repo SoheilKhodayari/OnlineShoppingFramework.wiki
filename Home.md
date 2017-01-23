@@ -46,7 +46,25 @@ The following codes demonstrates how to use it:
 
 ```
 
+## 3) ICategory - Category - ItemCategory Classes
+In order to handle categories, this framework make use of a composite pattern. That is, both Category Class and ItemCategory Class would inherit from the Abstract ICategory Class, But the Category Class holds a reference to a
+Collections of ICategory Classes (Which in turn could be a Category as well) to represent the tree relationships.
+The ItemCategory Classes are the leaf nodes and they hold a reference to a list of items.
 
+The following codes demonstrates how to use it:
+   
+```C#         
+ // Create a binary tree of categories
+ICateogry digitalProductsCategory = new Category("DigitalProducts");
+ICateogry laptopCategory = new ItemCategory("Laptop");
+ICateogry mobileCategory = new ItemCategory("Mobile");
+
+digitalProductsCategory.addCategory(laptopCategory);
+digitalProductsCategory.addCategory(mobileCategory);
+
+var shop = Shop.getInstance();
+shop.addMainCategory(digitalProductsCategory);
+```
 
 
 
