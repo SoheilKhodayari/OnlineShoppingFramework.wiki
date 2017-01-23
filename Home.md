@@ -19,58 +19,58 @@ The following codes demonstrates how to use it:
 
 ```C#              
 // Creation: Method-1
-IItemSpec mLaptopItemSpec = new ItemSpec();
+IItemSpec mLabtopItemSpec = new ItemSpec();
 
 // Creation: Method-2
 Dictionary<string,Object> properties = new Dictionary<string,Object>();
 properties.Add("CPU", "Core i7");
-IItemSpec mLaptopItemSpec = new ItemSpec(properties);
+IItemSpec mLabtopItemSpec = new ItemSpec(properties);
 
 // Add individual properties
-mLaptopItemSpec.addPropertyIfNotExists("CPU", "Core i7");
+mLabtopItemSpec.addPropertyIfNotExists("CPU", "Core i7");
 
 // Set a specific property if exists
 string key = ...;
 object value = ...;
-bool status = mLaptopItemSpec.setProperty(key, value);
+bool status = mLabtopItemSpec.setProperty(key, value);
 
 // Get the object value of a property
 string key = ...;
-object value =  mLaptopItemSpec.getProperty(key);
+object value =  mLabtopItemSpec.getProperty(key);
 
 // Get All Properties
 Dictonary<string, object> properties;
-properties = mLaptopItemSpec.getProperties();
+properties = mLabtopItemSpec.getProperties();
 
 // Check if contains a property
 string key = ...;
-bool result = mLaptopItemSpec.containsProperty(key);
+bool result = mLabtopItemSpec.containsProperty(key);
 
 // check if an current existing property also exists in  
 // the passed otherSpec object and that the values do match
 ItemSpec otherSpec = ...;
 string propertyKey = ...;
-bool result = mLaptopItemSpec.hasEqualProperty(propertyKey,otherSpec);
+bool result = mLabtopItemSpec.hasEqualProperty(propertyKey,otherSpec);
 
 // Compare ItemSpecs by getting same properties 
 ItemSpec otherSpec = ...;
-var sameProperties = mLaptopItemSpec.getSameProperties(otherSpec);
+var sameProperties = mLabtopItemSpec.getSameProperties(otherSpec);
 
 // Comare ItemSpecs by getting different properties as a tuple of dictionaries
-var differences = mLaptopItemSpec.getDifferentProperties(otherSpec);
+var differences = mLabtopItemSpec.getDifferentProperties(otherSpec);
 
 // Check if an ItemSpec object matches another ItemSpec object
 // match strategy is specified in the setMatchStrategy method
 // default strategy uses ItemSpecMatcher class
 ItemSpec otherSpec = ...;
-bool result = mLaptopItemSpec.matches(otherSpec);
+bool result = mLabtopItemSpec.matches(otherSpec);
 
 // Check if an ItemSpec object strictly matches another ItemSpec object
-bool result = mLaptopItemSpec.strictlyMatches(otherSpec);
+bool result = mLabtopItemSpec.strictlyMatches(otherSpec);
 
 // Get or Set match strategy
-IMatchStrategy matcher = mLaptopItemSpec.getMatchStrategy();
-mLaptopItemSpec.setMatchStrategy(matcher);
+IMatchStrategy matcher = mLabtopItemSpec.getMatchStrategy();
+mLabtopItemSpec.setMatchStrategy(matcher);
 
 ```
 
@@ -85,30 +85,30 @@ The following codes demonstrates how to use it:
     unit ItemCount = 10;
     string SerialNumber = Guid.NewGuid().ToString();
     string ItemName = "Acer-Aspire-V571-G";
-    IItem mLaptopItem = new Item(SerialNumber, ItemName, ItemPrice, 
-                                  ItemCount , mLaptopItemSpec);
+    IItem mLabtopItem = new Item(SerialNumber, ItemName, ItemPrice, 
+                                  ItemCount , mLabtopItemSpec);
 
     // get or set price
-    decmial price = mLaptopItem.getPrice();
-    mLaptopItem.setPrice(ItemPrice);
+    decmial price = mLabtopItem.getPrice();
+    mLabtopItem.setPrice(ItemPrice);
 
     // get or set ItemSpec
-    ItemSpec spec = mLaptopItem.getSpec();
-    mLaptopItem.setSpec(mLaptopItemSpec)
+    ItemSpec spec = mLabtopItem.getSpec();
+    mLabtopItem.setSpec(mLabtopItemSpec)
 
    // get or set Item count
-   uint count = mLaptopItem.getCount();
-   mLaptopItem.setCount(count); 
+   uint count = mLabtopItem.getCount();
+   mLabtopItem.setCount(count); 
 
    // increment or decrement item count 
-   bool status =  mLaptopItem.decCount();
-   mLaptopItem.incCount();
+   bool status =  mLabtopItem.decCount();
+   mLabtopItem.incCount();
 
    // clone item to be saved in histories, internal usage only
-   var item = mLaptopItem.clone();
+   var item = mLabtopItem.clone();
 
    // get item unique id
-   var Id = mLaptopItem.getSerialNumber();
+   var Id = mLabtopItem.getSerialNumber();
  
 
 ```
@@ -125,7 +125,7 @@ The following codes demonstrates how to use it:
 ```C#         
  // Create a binary tree of categories
 ICateogry digitalProductsCategory = new Category("DigitalProducts");
-ICateogry laptopCategory = new ItemCategory("Laptop");
+ICateogry LabtopCategory = new ItemCategory("Labtop");
 ICateogry mobileCategory = new ItemCategory("Mobile");
 
 
@@ -141,14 +141,14 @@ IList<item> items = digitalProductsCategory.strictSearch(spec);
 digitalProductsCategory.getCategories()
 
 // add child category
-digitalProductsCategory.addCategory(laptopCategory);
+digitalProductsCategory.addCategory(LabtopCategory);
 digitalProductsCategory.addCategory(mobileCategory);
 
 var shop = Shop.getInstance();
 shop.addMainCategory(digitalProductsCategory);
 
 // remove child category
-digitalProductsCategory.removeCategory(laptopCategory);
+digitalProductsCategory.removeCategory(LabtopCategory);
 
 // get all actual items (not cloned ones)
 digitalProductsCategory.getItems();
@@ -167,11 +167,11 @@ IBasket basket = new Basket(basketId);
 // Creation: Method-2
 var basketId = Guid.NewGuid().ToString();
 List<Item> basketItems = new List<Item>();
-basketItems.Add(mLaptopItem);
+basketItems.Add(mLabtopItem);
 IBasket basket = new Basket(basketId, basketItems);
 
 // Add Items individually
-basket.addItem(mLaptopItem);
+basket.addItem(mLabtopItem);
 
 // Remove Items
 uint countToBeDeleted = 5;
@@ -194,7 +194,7 @@ The following lines of codes demonstrates how to use the Customer Class:
 string firstName = ...;
 string lastName = ...;
 string customerId = Guid.NewGuid.ToString();
-Customer customer = new Customer(customerId, firstName, lastName)
+ICustomer customer = new Customer(customerId, firstName, lastName)
 
 // set Delivery Address;
 string address = ...;
@@ -206,11 +206,11 @@ customer.setCurrentBasket(basket);
 
 // add item to basket
 var count = 2;
-customer.addItemToBasket(mLaptopItem, count);
+customer.addItemToBasket(mLabtopItem, count);
 
 // remove item from basket
 var count = 2;
-customer.removeItemFromBasket(mLaptopItem, count);
+customer.removeItemFromBasket(mLabtopItem, count);
 
 // purchase current basket
 customer.PurchaseCurrentBasket();
@@ -236,5 +236,96 @@ history.setPurchaseRecords(baskets);
 history.addPurchaseRecord(basket);
 history.removePurchaseRecord(basket);
 history.removePurchaseRecords(baskets);
+
+```
+
+## AppContext Class For Database Context
+This is the default database context class that is used to handle database creation, migrations, etc. It is to be noted that the user defined context must inherit AppContext for its database connections.
+
+To create the database, run the following commands in the "Nuget-Package-Manger -> Package-Manager-Console":
+```
+Enable-Migrations
+Add-Migration db_creation_migration
+Update-Database
+```
+
+In order to work with database, just follow the Entity Framework conventions:
+```C#
+// Example EF database operations
+// add item
+Item item = ...;
+var db = new AppContext().getInstance()   // get the current db connection
+db.Items.Add(item);
+db.SaveChanges();
+
+// remove item
+var item = db.Items.Remove(item);
+db.SaveChanges();
+
+// find an item
+string serialNumber = ...;
+var item = db.Items.Where(i=> i.getSerialNumber() == serialNumber).FirstOrDefault();
+
+// retrieve all Categories;
+var categories = db.Categories.ToList();
+
+```
+
+## Shop Class
+The following codes demonstrates how to use this class.
+
+```C#
+
+// get singleton shop instance
+IShop shop = Shop.getInstance();
+
+// get or set shop properties
+shop.setId(Id);
+shop.setName(Name);
+var _id = shop.getId();
+var _name = shop.getName();
+
+// get or set shop customers
+List<Customer> customers = ...;
+shop.setCustomers(customers);
+var customers = shop.getCustomers();
+
+// add or remove individual customer
+Customer customer = ...;
+shop.addCustomer(customer);
+shop.removeCustomer(customer);
+
+// add or remove main cateogry
+ICategory cateogry = ...;
+shop.addMainCategory(category);
+shop.removeMainCategory(category);
+
+// get or set main categories
+List<ICateogry> categories = ...;
+shop.setMainCategories(categories);
+var mainCategories = shop.getMainCategories();
+
+// get all items
+var items = shop.getAllItems();
+
+// get shop purchase history
+List<Basket> history = shop.getShopPurchaseHistory();
+
+// search and strict search ItemSpec
+ItemSpec spec = ...;
+IList<Item> result;
+result = shop.search(spec);
+result = shop.strictSearch(spec);
+
+
+// check if shop contains item 
+uint count = 5;
+Item item = 2;
+bool result = shop.checkExistingItemStock(item, count);
+
+// update item count in shop
+bool increment_count = true;
+bool result = updateExistingItemStock(item, count, increment_count);
+
 
 ```
